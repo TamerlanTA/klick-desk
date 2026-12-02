@@ -1,11 +1,11 @@
 /* global __PRECACHE__, __VERSION__ */
-const VERSION = "54578f454cfe";
+const VERSION = "78ed878aff7b";
 const BASE = "/klick-desk/";
 const PREFIX = "klick-desk-";
 const SHELL = `${PREFIX}shell-${VERSION}`;
 const STATIC = `${PREFIX}static-${VERSION}`;
 const API = `${PREFIX}public-api-${VERSION}`;
-const PRECACHE = ["/klick-desk/assets/AboutPage-BQj8RZ7M.js","/klick-desk/assets/AuthSetupNotice-CBn3dORC.js","/klick-desk/assets/DashboardPage-DQ0yTn76.js","/klick-desk/assets/LoginPage-DZu6HwAi.js","/klick-desk/assets/MoviesPage-CfoRgP7o.js","/klick-desk/assets/NotFoundPage-nUeD_p-9.js","/klick-desk/assets/OfflinePage-CJpwL3zC.js","/klick-desk/assets/ProfilePage-oRFA9QgP.js","/klick-desk/assets/SignupPage-RiDi0Yeq.js","/klick-desk/assets/index-BDdDfrTS.css","/klick-desk/assets/index-c6ZVFa4P.js","/klick-desk/assets/jsx-runtime-DyZJNswf.js","/klick-desk/assets/onest-cyrillic-ext-wght-normal-DOFToQv1.woff2","/klick-desk/assets/onest-cyrillic-wght-normal-DayYxulF.woff2","/klick-desk/assets/onest-latin-ext-wght-normal-QAhDxQuo.woff2","/klick-desk/assets/onest-latin-wght-normal-Dun_Rd-l.woff2","/klick-desk/assets/onest-math-wght-normal-Bl4ZGkZl.woff2","/klick-desk/assets/onest-symbols-wght-normal-DxQzqQfC.woff2","/klick-desk/assets/onest-vietnamese-wght-normal-BBxOatbv.woff2","/klick-desk/assets/redux-toolkit.modern-B0rHE7b7.js","/klick-desk/favicon.png","/klick-desk/icons/icon-192.png","/klick-desk/icons/icon-512.png","/klick-desk/images/klick-focus.webp","/klick-desk/images/klick-happy.webp","/klick-desk/images/klick-idle.webp","/klick-desk/index.html","/klick-desk/manifest.json","/klick-desk/offline.html"];
+const PRECACHE = ["/klick-desk/assets/AboutPage-PUQGxFmN.js","/klick-desk/assets/AuthSetupNotice-CBn3dORC.js","/klick-desk/assets/DashboardPage-BkedARtq.js","/klick-desk/assets/LoginPage-B5h-HYXt.js","/klick-desk/assets/MoviesPage-alfL8Sit.js","/klick-desk/assets/NotFoundPage-G3OxERpC.js","/klick-desk/assets/OfflinePage-LR9Gq3yF.js","/klick-desk/assets/ProfilePage-Dbao0C0X.js","/klick-desk/assets/ProjectDetailsPage-phlxmyJ2.js","/klick-desk/assets/ProjectForm-WgH_swbL.js","/klick-desk/assets/ProjectsPage-B4k_wldA.js","/klick-desk/assets/SignupPage-WtNx_H-V.js","/klick-desk/assets/chunk-6KYCQHYJ-BgR1vVfZ.js","/klick-desk/assets/firebase-BEGGXXQP.js","/klick-desk/assets/index-PO9lrv6u.css","/klick-desk/assets/index-eRnlRFZh.js","/klick-desk/assets/index.esm-D63JOptf.js","/klick-desk/assets/index.esm-zwcasZoV.js","/klick-desk/assets/jsx-runtime-DyZJNswf.js","/klick-desk/assets/onest-cyrillic-ext-wght-normal-DOFToQv1.woff2","/klick-desk/assets/onest-cyrillic-wght-normal-DayYxulF.woff2","/klick-desk/assets/onest-latin-ext-wght-normal-QAhDxQuo.woff2","/klick-desk/assets/onest-latin-wght-normal-Dun_Rd-l.woff2","/klick-desk/assets/onest-math-wght-normal-Bl4ZGkZl.woff2","/klick-desk/assets/onest-symbols-wght-normal-DxQzqQfC.woff2","/klick-desk/assets/onest-vietnamese-wght-normal-BBxOatbv.woff2","/klick-desk/assets/personalSlice-D0zL0joR.js","/klick-desk/assets/redux-toolkit.modern-CzklsKNw.js","/klick-desk/assets/taskService-DxKbbmSw.js","/klick-desk/favicon.png","/klick-desk/icons/icon-192.png","/klick-desk/icons/icon-512.png","/klick-desk/images/klick-focus.webp","/klick-desk/images/klick-happy.webp","/klick-desk/images/klick-idle.webp","/klick-desk/index.html","/klick-desk/manifest.json","/klick-desk/offline.html"];
 const DAY = 86400000;
 
 self.addEventListener("install", (event) => {
@@ -119,7 +119,7 @@ self.addEventListener("fetch", (event) => {
         const cache = await caches.open(SHELL);
         const relative = url.pathname.slice(BASE.length);
         const appRoute =
-          /^(|about\/?|dashboard\/?|movies\/?|login\/?|signup\/?|profile\/?|tasks(?:\/[^/]+)?\/?|offline\/?)$/.test(
+          /^(|about\/?|dashboard\/?|movies\/?|login\/?|signup\/?|profile\/?|tasks(?:\/[^/]+)?\/?|projects(?:\/[^/]+)?\/?|offline\/?)$/.test(
             relative,
           );
         return (
