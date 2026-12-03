@@ -7,7 +7,8 @@ import {
   selectDashboardStats,
   selectTaskRevision,
 } from "../features/tasks/tasksSlice.js";
-import { CATEGORIES, formatDueDate } from "../utils/tasks.js";
+import { CATEGORIES, formatDueDate, formatMinutes } from "../utils/tasks.js";
+import { useProjectOptions } from "../hooks/useProjects.js";
 
 // Ссылка на список с готовыми фильтрами в URL.
 function tasksLink(params) {
@@ -21,7 +22,10 @@ export default function DashboardPage() {
   const taskRevision = useSelector(selectTaskRevision);
   const [revision, setRevision] = useState(0);
   const [category, setCategory] = useState("Все");
-  const stats = useSelector((state) => selectDashboardStats(state, category));
+  const { projects } = useProjectOptions(taskRevision + revision);
+  const stats = useSelector((state) =>
+    selectDashboardStats(state, category, projects),
+  );
   useEffect(() => {
     const request = dispatch(fetchAllTasks());
     return () => request.abort();
@@ -109,6 +113,7 @@ export default function DashboardPage() {
               to={tasksLink({
                 ...categoryParam,
                 status: "active",
+                due: "overdue",
                 sort: "dueDate",
               })}
             >
@@ -116,7 +121,48 @@ export default function DashboardPage() {
               <strong>{stats.overdue}</strong>
               <small>срок раньше сегодняшнего</small>
             </Link>
+            <Link
+              className="stat-card"
+              to={tasksLink({ ...categoryParam, sort: "spent" })}
+            >
+              <span>Фокус-время</span>
+              <strong>{formatMinutes(stats.spentMinutes)}</strong>
+              <small>записано сессиями</small>
+            </Link>
           </div>
+
+          <section className="breakdown" aria-labelledby="by-project">
+            <h2 id="by-project">По проектам: время и бюджет</h2>
+            {stats.byProject.length === 0 ? (
+              <p className="muted-text">Нет задач в проектах.</p>
+            ) : (
+              <ul>
+                {stats.byProject.map((row) => (
+                  <li key={row.id}>
+                    {row.id === "none" ? (
+                      <Link to={tasksLink({ ...categoryParam, project: "none" })}>
+                        {row.name}
+                      </Link>
+                    ) : (
+                      <Link to={`/projects/${row.id}`}>{row.name}</Link>
+                    )}
+                    <span>
+                      {formatMinutes(row.spentMinutes)}
+                      {row.budgetMinutes ? ` из ${formatMinutes(row.budgetMinutes)}` : ""} ·{" "}
+                      <Link to={tasksLink({ ...categoryParam, project: row.id })}>
+                        {row.completed} из {row.total} задач готово
+                      </Link>
+                    </span>
+                    <progress
+                      max={row.budgetMinutes || row.spentMinutes || 1}
+                      value={row.spentMinutes}
+                      aria-label={`Расход бюджета: ${row.name}`}
+                    />
+                  </li>
+                ))}
+              </ul>
+            )}
+          </section>
 
           <div className="breakdown-grid">
             <section className="breakdown" aria-labelledby="by-category">
@@ -148,7 +194,7 @@ export default function DashboardPage() {
                 {stats.byPriority.map((row) => (
                   <li key={row.name}>
                     <Link
-                      to={tasksLink({ ...categoryParam, sort: "priority" })}
+                      to={tasksLink({ ...categoryParam, priority: row.name })}
                     >
                       {row.name}
                     </Link>

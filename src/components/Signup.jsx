@@ -46,7 +46,7 @@ export default function Signup() {
           <label htmlFor="signup-email">Email</label>
           <input id="signup-email" name="email" type="email" autoComplete="email"
             value={values.email} onChange={changeField} />
-          <label htmlFor="signup-password">Пароль (не короче 6 символов)</label>
+          <label htmlFor="signup-password">Пароль (от 8 символов, цифра и спецсимвол)</label>
           <input id="signup-password" name="password" type="password"
             autoComplete="new-password" value={values.password} onChange={changeField} />
           <label htmlFor="signup-confirm">Повтори пароль</label>

@@ -7,7 +7,10 @@
     "priority": "Средний",
     "dueDate": "2026-10-22",
     "completed": false,
-    "createdAt": "2026-10-01T09:01:00.000Z"
+    "createdAt": "2026-10-01T09:01:00.000Z",
+    "projectId": "prj-portal",
+    "estimateMinutes": 90,
+    "spentMinutes": 25
   },
   {
     "id": "seed-002",
@@ -17,7 +20,10 @@
     "priority": "Низкий",
     "dueDate": "2026-10-23",
     "completed": false,
-    "createdAt": "2026-10-01T09:02:00.000Z"
+    "createdAt": "2026-10-01T09:02:00.000Z",
+    "projectId": "prj-portal",
+    "estimateMinutes": 60,
+    "spentMinutes": 0
   },
   {
     "id": "seed-003",
@@ -27,7 +33,10 @@
     "priority": "Высокий",
     "dueDate": "2026-10-24",
     "completed": false,
-    "createdAt": "2026-10-01T09:03:00.000Z"
+    "createdAt": "2026-10-01T09:03:00.000Z",
+    "projectId": "prj-portal",
+    "estimateMinutes": 120,
+    "spentMinutes": 0
   },
   {
     "id": "seed-004",
@@ -37,7 +46,10 @@
     "priority": "Средний",
     "dueDate": "2026-10-25",
     "completed": false,
-    "createdAt": "2026-10-01T09:04:00.000Z"
+    "createdAt": "2026-10-01T09:04:00.000Z",
+    "projectId": "prj-portal",
+    "estimateMinutes": 90,
+    "spentMinutes": 0
   },
   {
     "id": "seed-005",
@@ -47,7 +59,10 @@
     "priority": "Низкий",
     "dueDate": "2026-10-26",
     "completed": true,
-    "createdAt": "2026-10-01T09:05:00.000Z"
+    "createdAt": "2026-10-01T09:05:00.000Z",
+    "projectId": "prj-portal",
+    "estimateMinutes": 60,
+    "spentMinutes": 60
   },
   {
     "id": "seed-006",
@@ -57,7 +72,10 @@
     "priority": "Высокий",
     "dueDate": "2026-10-27",
     "completed": false,
-    "createdAt": "2026-10-01T09:06:00.000Z"
+    "createdAt": "2026-10-01T09:06:00.000Z",
+    "projectId": "prj-portal",
+    "estimateMinutes": 120,
+    "spentMinutes": 0
   },
   {
     "id": "seed-007",
@@ -67,7 +85,10 @@
     "priority": "Средний",
     "dueDate": "2026-10-28",
     "completed": false,
-    "createdAt": "2026-10-01T09:07:00.000Z"
+    "createdAt": "2026-10-01T09:07:00.000Z",
+    "projectId": "prj-portal",
+    "estimateMinutes": 90,
+    "spentMinutes": 0
   },
   {
     "id": "seed-008",
@@ -77,7 +98,10 @@
     "priority": "Низкий",
     "dueDate": "2026-10-29",
     "completed": false,
-    "createdAt": "2026-10-01T09:08:00.000Z"
+    "createdAt": "2026-10-01T09:08:00.000Z",
+    "projectId": "prj-portal",
+    "estimateMinutes": 60,
+    "spentMinutes": 0
   },
   {
     "id": "seed-009",
@@ -87,7 +111,10 @@
     "priority": "Высокий",
     "dueDate": "2026-10-30",
     "completed": false,
-    "createdAt": "2026-10-01T09:09:00.000Z"
+    "createdAt": "2026-10-01T09:09:00.000Z",
+    "projectId": "prj-portal",
+    "estimateMinutes": 120,
+    "spentMinutes": 75
   },
   {
     "id": "seed-010",
@@ -97,7 +124,10 @@
     "priority": "Средний",
     "dueDate": "2026-10-31",
     "completed": true,
-    "createdAt": "2026-10-01T09:10:00.000Z"
+    "createdAt": "2026-10-01T09:10:00.000Z",
+    "projectId": "prj-portal",
+    "estimateMinutes": 90,
+    "spentMinutes": 75
   },
   {
     "id": "seed-011",
@@ -107,7 +137,10 @@
     "priority": "Низкий",
     "dueDate": "2026-11-01",
     "completed": false,
-    "createdAt": "2026-10-01T09:11:00.000Z"
+    "createdAt": "2026-10-01T09:11:00.000Z",
+    "projectId": "prj-portal",
+    "estimateMinutes": 60,
+    "spentMinutes": 0
   },
   {
     "id": "seed-012",
@@ -117,7 +150,10 @@
     "priority": "Высокий",
     "dueDate": "2026-11-02",
     "completed": false,
-    "createdAt": "2026-10-01T09:12:00.000Z"
+    "createdAt": "2026-10-01T09:12:00.000Z",
+    "projectId": "prj-portal",
+    "estimateMinutes": 120,
+    "spentMinutes": 0
   },
   {
     "id": "seed-013",
@@ -127,7 +163,10 @@
     "priority": "Средний",
     "dueDate": "2026-11-03",
     "completed": false,
-    "createdAt": "2026-10-01T09:13:00.000Z"
+    "createdAt": "2026-10-01T09:13:00.000Z",
+    "projectId": "prj-portal",
+    "estimateMinutes": 90,
+    "spentMinutes": 25
   },
   {
     "id": "seed-014",
@@ -137,7 +176,10 @@
     "priority": "Низкий",
     "dueDate": "2026-11-04",
     "completed": false,
-    "createdAt": "2026-10-01T09:14:00.000Z"
+    "createdAt": "2026-10-01T09:14:00.000Z",
+    "projectId": "prj-portal",
+    "estimateMinutes": 60,
+    "spentMinutes": 0
   },
   {
     "id": "seed-015",
@@ -147,7 +189,10 @@
     "priority": "Высокий",
     "dueDate": "2026-11-05",
     "completed": true,
-    "createdAt": "2026-10-01T09:15:00.000Z"
+    "createdAt": "2026-10-01T09:15:00.000Z",
+    "projectId": "prj-portal",
+    "estimateMinutes": 120,
+    "spentMinutes": 135
   },
   {
     "id": "seed-016",
@@ -157,7 +202,10 @@
     "priority": "Средний",
     "dueDate": "2026-11-06",
     "completed": false,
-    "createdAt": "2026-10-01T09:16:00.000Z"
+    "createdAt": "2026-10-01T09:16:00.000Z",
+    "projectId": "prj-portal",
+    "estimateMinutes": 90,
+    "spentMinutes": 0
   },
   {
     "id": "seed-017",
@@ -167,7 +215,10 @@
     "priority": "Низкий",
     "dueDate": "2026-11-07",
     "completed": false,
-    "createdAt": "2026-10-01T09:17:00.000Z"
+    "createdAt": "2026-10-01T09:17:00.000Z",
+    "projectId": "prj-portal",
+    "estimateMinutes": 60,
+    "spentMinutes": 50
   },
   {
     "id": "seed-018",
@@ -177,7 +228,10 @@
     "priority": "Высокий",
     "dueDate": "2026-11-08",
     "completed": false,
-    "createdAt": "2026-10-01T09:18:00.000Z"
+    "createdAt": "2026-10-01T09:18:00.000Z",
+    "projectId": "prj-portal",
+    "estimateMinutes": 120,
+    "spentMinutes": 0
   },
   {
     "id": "seed-019",
@@ -187,7 +241,10 @@
     "priority": "Средний",
     "dueDate": "2026-11-09",
     "completed": false,
-    "createdAt": "2026-10-01T09:19:00.000Z"
+    "createdAt": "2026-10-01T09:19:00.000Z",
+    "projectId": "prj-portal",
+    "estimateMinutes": 90,
+    "spentMinutes": 0
   },
   {
     "id": "seed-020",
@@ -197,7 +254,10 @@
     "priority": "Низкий",
     "dueDate": "2026-11-10",
     "completed": true,
-    "createdAt": "2026-10-01T09:20:00.000Z"
+    "createdAt": "2026-10-01T09:20:00.000Z",
+    "projectId": "prj-portal",
+    "estimateMinutes": 60,
+    "spentMinutes": 60
   },
   {
     "id": "seed-021",
@@ -207,7 +267,10 @@
     "priority": "Высокий",
     "dueDate": "2026-11-11",
     "completed": false,
-    "createdAt": "2026-10-01T09:21:00.000Z"
+    "createdAt": "2026-10-01T09:21:00.000Z",
+    "projectId": "prj-crm",
+    "estimateMinutes": 120,
+    "spentMinutes": 75
   },
   {
     "id": "seed-022",
@@ -217,7 +280,10 @@
     "priority": "Средний",
     "dueDate": "2026-10-22",
     "completed": false,
-    "createdAt": "2026-10-01T09:22:00.000Z"
+    "createdAt": "2026-10-01T09:22:00.000Z",
+    "projectId": "prj-crm",
+    "estimateMinutes": 90,
+    "spentMinutes": 0
   },
   {
     "id": "seed-023",
@@ -227,7 +293,10 @@
     "priority": "Низкий",
     "dueDate": "2026-10-23",
     "completed": false,
-    "createdAt": "2026-10-01T09:23:00.000Z"
+    "createdAt": "2026-10-01T09:23:00.000Z",
+    "projectId": "prj-crm",
+    "estimateMinutes": 60,
+    "spentMinutes": 0
   },
   {
     "id": "seed-024",
@@ -237,7 +306,10 @@
     "priority": "Высокий",
     "dueDate": "2026-10-24",
     "completed": false,
-    "createdAt": "2026-10-01T09:24:00.000Z"
+    "createdAt": "2026-10-01T09:24:00.000Z",
+    "projectId": "prj-crm",
+    "estimateMinutes": 120,
+    "spentMinutes": 0
   },
   {
     "id": "seed-025",
@@ -247,7 +319,10 @@
     "priority": "Средний",
     "dueDate": "2026-10-25",
     "completed": true,
-    "createdAt": "2026-10-01T09:25:00.000Z"
+    "createdAt": "2026-10-01T09:25:00.000Z",
+    "projectId": "prj-crm",
+    "estimateMinutes": 90,
+    "spentMinutes": 75
   },
   {
     "id": "seed-026",
@@ -257,7 +332,10 @@
     "priority": "Низкий",
     "dueDate": "2026-10-26",
     "completed": false,
-    "createdAt": "2026-10-01T09:26:00.000Z"
+    "createdAt": "2026-10-01T09:26:00.000Z",
+    "projectId": "prj-crm",
+    "estimateMinutes": 60,
+    "spentMinutes": 0
   },
   {
     "id": "seed-027",
@@ -267,7 +345,10 @@
     "priority": "Высокий",
     "dueDate": "2026-10-27",
     "completed": false,
-    "createdAt": "2026-10-01T09:27:00.000Z"
+    "createdAt": "2026-10-01T09:27:00.000Z",
+    "projectId": "prj-crm",
+    "estimateMinutes": 120,
+    "spentMinutes": 0
   },
   {
     "id": "seed-028",
@@ -277,7 +358,10 @@
     "priority": "Средний",
     "dueDate": "2026-10-28",
     "completed": false,
-    "createdAt": "2026-10-01T09:28:00.000Z"
+    "createdAt": "2026-10-01T09:28:00.000Z",
+    "projectId": "prj-crm",
+    "estimateMinutes": 90,
+    "spentMinutes": 0
   },
   {
     "id": "seed-029",
@@ -287,7 +371,10 @@
     "priority": "Низкий",
     "dueDate": "2026-10-29",
     "completed": false,
-    "createdAt": "2026-10-01T09:29:00.000Z"
+    "createdAt": "2026-10-01T09:29:00.000Z",
+    "projectId": "prj-crm",
+    "estimateMinutes": 60,
+    "spentMinutes": 50
   },
   {
     "id": "seed-030",
@@ -297,7 +384,10 @@
     "priority": "Высокий",
     "dueDate": "2026-10-30",
     "completed": true,
-    "createdAt": "2026-10-01T09:30:00.000Z"
+    "createdAt": "2026-10-01T09:30:00.000Z",
+    "projectId": "prj-crm",
+    "estimateMinutes": 120,
+    "spentMinutes": 135
   },
   {
     "id": "seed-031",
@@ -307,7 +397,10 @@
     "priority": "Средний",
     "dueDate": "2026-10-31",
     "completed": false,
-    "createdAt": "2026-10-01T09:31:00.000Z"
+    "createdAt": "2026-10-01T09:31:00.000Z",
+    "projectId": "prj-crm",
+    "estimateMinutes": 90,
+    "spentMinutes": 0
   },
   {
     "id": "seed-032",
@@ -317,7 +410,10 @@
     "priority": "Низкий",
     "dueDate": "2026-11-01",
     "completed": false,
-    "createdAt": "2026-10-01T09:32:00.000Z"
+    "createdAt": "2026-10-01T09:32:00.000Z",
+    "projectId": "prj-crm",
+    "estimateMinutes": 60,
+    "spentMinutes": 0
   },
   {
     "id": "seed-033",
@@ -327,7 +423,10 @@
     "priority": "Высокий",
     "dueDate": "2026-11-02",
     "completed": false,
-    "createdAt": "2026-10-01T09:33:00.000Z"
+    "createdAt": "2026-10-01T09:33:00.000Z",
+    "projectId": "prj-crm",
+    "estimateMinutes": 120,
+    "spentMinutes": 75
   },
   {
     "id": "seed-034",
@@ -337,7 +436,10 @@
     "priority": "Средний",
     "dueDate": "2026-11-03",
     "completed": false,
-    "createdAt": "2026-10-01T09:34:00.000Z"
+    "createdAt": "2026-10-01T09:34:00.000Z",
+    "projectId": "prj-crm",
+    "estimateMinutes": 90,
+    "spentMinutes": 0
   },
   {
     "id": "seed-035",
@@ -347,7 +449,10 @@
     "priority": "Низкий",
     "dueDate": "2026-11-04",
     "completed": true,
-    "createdAt": "2026-10-01T09:35:00.000Z"
+    "createdAt": "2026-10-01T09:35:00.000Z",
+    "projectId": "prj-crm",
+    "estimateMinutes": 60,
+    "spentMinutes": 60
   },
   {
     "id": "seed-036",
@@ -357,7 +462,10 @@
     "priority": "Высокий",
     "dueDate": "2026-11-05",
     "completed": false,
-    "createdAt": "2026-10-01T09:36:00.000Z"
+    "createdAt": "2026-10-01T09:36:00.000Z",
+    "projectId": "prj-crm",
+    "estimateMinutes": 120,
+    "spentMinutes": 0
   },
   {
     "id": "seed-037",
@@ -367,7 +475,10 @@
     "priority": "Средний",
     "dueDate": "2026-11-06",
     "completed": false,
-    "createdAt": "2026-10-01T09:37:00.000Z"
+    "createdAt": "2026-10-01T09:37:00.000Z",
+    "projectId": "prj-crm",
+    "estimateMinutes": 90,
+    "spentMinutes": 25
   },
   {
     "id": "seed-038",
@@ -377,7 +488,10 @@
     "priority": "Низкий",
     "dueDate": "2026-11-07",
     "completed": false,
-    "createdAt": "2026-10-01T09:38:00.000Z"
+    "createdAt": "2026-10-01T09:38:00.000Z",
+    "projectId": "prj-crm",
+    "estimateMinutes": 60,
+    "spentMinutes": 0
   },
   {
     "id": "seed-039",
@@ -387,7 +501,10 @@
     "priority": "Высокий",
     "dueDate": "2026-11-08",
     "completed": false,
-    "createdAt": "2026-10-01T09:39:00.000Z"
+    "createdAt": "2026-10-01T09:39:00.000Z",
+    "projectId": "prj-crm",
+    "estimateMinutes": 120,
+    "spentMinutes": 0
   },
   {
     "id": "seed-040",
@@ -397,7 +514,10 @@
     "priority": "Средний",
     "dueDate": "2026-11-09",
     "completed": true,
-    "createdAt": "2026-10-01T09:40:00.000Z"
+    "createdAt": "2026-10-01T09:40:00.000Z",
+    "projectId": "prj-crm",
+    "estimateMinutes": 90,
+    "spentMinutes": 75
   },
   {
     "id": "seed-041",
@@ -407,7 +527,10 @@
     "priority": "Низкий",
     "dueDate": "2026-11-10",
     "completed": false,
-    "createdAt": "2026-10-01T09:41:00.000Z"
+    "createdAt": "2026-10-01T09:41:00.000Z",
+    "projectId": "prj-content",
+    "estimateMinutes": 60,
+    "spentMinutes": 50
   },
   {
     "id": "seed-042",
@@ -417,7 +540,10 @@
     "priority": "Высокий",
     "dueDate": "2026-11-11",
     "completed": false,
-    "createdAt": "2026-10-01T09:42:00.000Z"
+    "createdAt": "2026-10-01T09:42:00.000Z",
+    "projectId": "prj-content",
+    "estimateMinutes": 120,
+    "spentMinutes": 0
   },
   {
     "id": "seed-043",
@@ -427,7 +553,10 @@
     "priority": "Средний",
     "dueDate": "2026-10-22",
     "completed": false,
-    "createdAt": "2026-10-01T09:43:00.000Z"
+    "createdAt": "2026-10-01T09:43:00.000Z",
+    "projectId": "prj-content",
+    "estimateMinutes": 90,
+    "spentMinutes": 0
   },
   {
     "id": "seed-044",
@@ -437,7 +566,10 @@
     "priority": "Низкий",
     "dueDate": "2026-10-23",
     "completed": false,
-    "createdAt": "2026-10-01T09:44:00.000Z"
+    "createdAt": "2026-10-01T09:44:00.000Z",
+    "projectId": "prj-content",
+    "estimateMinutes": 60,
+    "spentMinutes": 0
   },
   {
     "id": "seed-045",
@@ -447,7 +579,10 @@
     "priority": "Высокий",
     "dueDate": "2026-10-24",
     "completed": true,
-    "createdAt": "2026-10-01T09:45:00.000Z"
+    "createdAt": "2026-10-01T09:45:00.000Z",
+    "projectId": "prj-content",
+    "estimateMinutes": 120,
+    "spentMinutes": 135
   },
   {
     "id": "seed-046",
@@ -457,7 +592,10 @@
     "priority": "Средний",
     "dueDate": "2026-10-25",
     "completed": false,
-    "createdAt": "2026-10-01T09:46:00.000Z"
+    "createdAt": "2026-10-01T09:46:00.000Z",
+    "projectId": "prj-content",
+    "estimateMinutes": 90,
+    "spentMinutes": 0
   },
   {
     "id": "seed-047",
@@ -467,7 +605,10 @@
     "priority": "Низкий",
     "dueDate": "2026-10-26",
     "completed": false,
-    "createdAt": "2026-10-01T09:47:00.000Z"
+    "createdAt": "2026-10-01T09:47:00.000Z",
+    "projectId": "prj-content",
+    "estimateMinutes": 60,
+    "spentMinutes": 0
   },
   {
     "id": "seed-048",
@@ -477,7 +618,10 @@
     "priority": "Высокий",
     "dueDate": "2026-10-27",
     "completed": false,
-    "createdAt": "2026-10-01T09:48:00.000Z"
+    "createdAt": "2026-10-01T09:48:00.000Z",
+    "projectId": "prj-content",
+    "estimateMinutes": 120,
+    "spentMinutes": 0
   },
   {
     "id": "seed-049",
@@ -487,7 +631,10 @@
     "priority": "Средний",
     "dueDate": "2026-10-28",
     "completed": false,
-    "createdAt": "2026-10-01T09:49:00.000Z"
+    "createdAt": "2026-10-01T09:49:00.000Z",
+    "projectId": "prj-content",
+    "estimateMinutes": 90,
+    "spentMinutes": 25
   },
   {
     "id": "seed-050",
@@ -497,7 +644,10 @@
     "priority": "Низкий",
     "dueDate": "2026-10-29",
     "completed": true,
-    "createdAt": "2026-10-01T09:50:00.000Z"
+    "createdAt": "2026-10-01T09:50:00.000Z",
+    "projectId": "prj-content",
+    "estimateMinutes": 60,
+    "spentMinutes": 60
   },
   {
     "id": "seed-051",
@@ -507,7 +657,10 @@
     "priority": "Высокий",
     "dueDate": "2026-10-30",
     "completed": false,
-    "createdAt": "2026-10-01T09:51:00.000Z"
+    "createdAt": "2026-10-01T09:51:00.000Z",
+    "projectId": "prj-content",
+    "estimateMinutes": 120,
+    "spentMinutes": 0
   },
   {
     "id": "seed-052",
@@ -517,7 +670,10 @@
     "priority": "Средний",
     "dueDate": "2026-10-31",
     "completed": false,
-    "createdAt": "2026-10-01T09:52:00.000Z"
+    "createdAt": "2026-10-01T09:52:00.000Z",
+    "projectId": "prj-content",
+    "estimateMinutes": 90,
+    "spentMinutes": 0
   },
   {
     "id": "seed-053",
@@ -527,7 +683,10 @@
     "priority": "Низкий",
     "dueDate": "2026-11-01",
     "completed": false,
-    "createdAt": "2026-10-01T09:53:00.000Z"
+    "createdAt": "2026-10-01T09:53:00.000Z",
+    "projectId": "prj-content",
+    "estimateMinutes": 60,
+    "spentMinutes": 50
   },
   {
     "id": "seed-054",
@@ -537,7 +696,10 @@
     "priority": "Высокий",
     "dueDate": "2026-11-02",
     "completed": false,
-    "createdAt": "2026-10-01T09:54:00.000Z"
+    "createdAt": "2026-10-01T09:54:00.000Z",
+    "projectId": "prj-content",
+    "estimateMinutes": 120,
+    "spentMinutes": 0
   },
   {
     "id": "seed-055",
@@ -547,7 +709,10 @@
     "priority": "Средний",
     "dueDate": "2026-11-03",
     "completed": true,
-    "createdAt": "2026-10-01T09:55:00.000Z"
+    "createdAt": "2026-10-01T09:55:00.000Z",
+    "projectId": "prj-content",
+    "estimateMinutes": 90,
+    "spentMinutes": 75
   },
   {
     "id": "seed-056",
@@ -557,7 +722,10 @@
     "priority": "Низкий",
     "dueDate": "2026-11-04",
     "completed": false,
-    "createdAt": "2026-10-01T09:56:00.000Z"
+    "createdAt": "2026-10-01T09:56:00.000Z",
+    "projectId": "prj-content",
+    "estimateMinutes": 60,
+    "spentMinutes": 0
   },
   {
     "id": "seed-057",
@@ -567,7 +735,10 @@
     "priority": "Высокий",
     "dueDate": "2026-11-05",
     "completed": false,
-    "createdAt": "2026-10-01T09:57:00.000Z"
+    "createdAt": "2026-10-01T09:57:00.000Z",
+    "projectId": "prj-content",
+    "estimateMinutes": 120,
+    "spentMinutes": 75
   },
   {
     "id": "seed-058",
@@ -577,7 +748,10 @@
     "priority": "Средний",
     "dueDate": "2026-11-06",
     "completed": false,
-    "createdAt": "2026-10-01T09:58:00.000Z"
+    "createdAt": "2026-10-01T09:58:00.000Z",
+    "projectId": "prj-content",
+    "estimateMinutes": 90,
+    "spentMinutes": 0
   },
   {
     "id": "seed-059",
@@ -587,7 +761,10 @@
     "priority": "Низкий",
     "dueDate": "2026-11-07",
     "completed": false,
-    "createdAt": "2026-10-01T09:59:00.000Z"
+    "createdAt": "2026-10-01T09:59:00.000Z",
+    "projectId": "prj-content",
+    "estimateMinutes": 60,
+    "spentMinutes": 0
   },
   {
     "id": "seed-060",
@@ -597,7 +774,10 @@
     "priority": "Высокий",
     "dueDate": "2026-11-08",
     "completed": true,
-    "createdAt": "2026-10-01T10:00:00.000Z"
+    "createdAt": "2026-10-01T10:00:00.000Z",
+    "projectId": "prj-content",
+    "estimateMinutes": 120,
+    "spentMinutes": 135
   },
   {
     "id": "seed-061",
@@ -607,7 +787,10 @@
     "priority": "Средний",
     "dueDate": "2026-11-09",
     "completed": false,
-    "createdAt": "2026-10-01T10:01:00.000Z"
+    "createdAt": "2026-10-01T10:01:00.000Z",
+    "projectId": "prj-react",
+    "estimateMinutes": 90,
+    "spentMinutes": 25
   },
   {
     "id": "seed-062",
@@ -617,7 +800,10 @@
     "priority": "Низкий",
     "dueDate": "2026-11-10",
     "completed": false,
-    "createdAt": "2026-10-01T10:02:00.000Z"
+    "createdAt": "2026-10-01T10:02:00.000Z",
+    "projectId": "prj-react",
+    "estimateMinutes": 60,
+    "spentMinutes": 0
   },
   {
     "id": "seed-063",
@@ -627,7 +813,10 @@
     "priority": "Высокий",
     "dueDate": "2026-11-11",
     "completed": false,
-    "createdAt": "2026-10-01T10:03:00.000Z"
+    "createdAt": "2026-10-01T10:03:00.000Z",
+    "projectId": "prj-react",
+    "estimateMinutes": 120,
+    "spentMinutes": 0
   },
   {
     "id": "seed-064",
@@ -637,7 +826,10 @@
     "priority": "Средний",
     "dueDate": "2026-10-22",
     "completed": false,
-    "createdAt": "2026-10-01T10:04:00.000Z"
+    "createdAt": "2026-10-01T10:04:00.000Z",
+    "projectId": "prj-react",
+    "estimateMinutes": 90,
+    "spentMinutes": 0
   },
   {
     "id": "seed-065",
@@ -647,7 +839,10 @@
     "priority": "Низкий",
     "dueDate": "2026-10-23",
     "completed": true,
-    "createdAt": "2026-10-01T10:05:00.000Z"
+    "createdAt": "2026-10-01T10:05:00.000Z",
+    "projectId": "prj-react",
+    "estimateMinutes": 60,
+    "spentMinutes": 60
   },
   {
     "id": "seed-066",
@@ -657,7 +852,10 @@
     "priority": "Высокий",
     "dueDate": "2026-10-24",
     "completed": false,
-    "createdAt": "2026-10-01T10:06:00.000Z"
+    "createdAt": "2026-10-01T10:06:00.000Z",
+    "projectId": "prj-react",
+    "estimateMinutes": 120,
+    "spentMinutes": 0
   },
   {
     "id": "seed-067",
@@ -667,7 +865,10 @@
     "priority": "Средний",
     "dueDate": "2026-10-25",
     "completed": false,
-    "createdAt": "2026-10-01T10:07:00.000Z"
+    "createdAt": "2026-10-01T10:07:00.000Z",
+    "projectId": "prj-react",
+    "estimateMinutes": 90,
+    "spentMinutes": 0
   },
   {
     "id": "seed-068",
@@ -677,7 +878,10 @@
     "priority": "Низкий",
     "dueDate": "2026-10-26",
     "completed": false,
-    "createdAt": "2026-10-01T10:08:00.000Z"
+    "createdAt": "2026-10-01T10:08:00.000Z",
+    "projectId": "prj-react",
+    "estimateMinutes": 60,
+    "spentMinutes": 0
   },
   {
     "id": "seed-069",
@@ -687,7 +891,10 @@
     "priority": "Высокий",
     "dueDate": "2026-10-27",
     "completed": false,
-    "createdAt": "2026-10-01T10:09:00.000Z"
+    "createdAt": "2026-10-01T10:09:00.000Z",
+    "projectId": "prj-react",
+    "estimateMinutes": 120,
+    "spentMinutes": 75
   },
   {
     "id": "seed-070",
@@ -697,7 +904,10 @@
     "priority": "Средний",
     "dueDate": "2026-10-28",
     "completed": true,
-    "createdAt": "2026-10-01T10:10:00.000Z"
+    "createdAt": "2026-10-01T10:10:00.000Z",
+    "projectId": "prj-react",
+    "estimateMinutes": 90,
+    "spentMinutes": 75
   },
   {
     "id": "seed-071",
@@ -707,7 +917,10 @@
     "priority": "Низкий",
     "dueDate": "2026-10-29",
     "completed": false,
-    "createdAt": "2026-10-01T10:11:00.000Z"
+    "createdAt": "2026-10-01T10:11:00.000Z",
+    "projectId": "prj-react",
+    "estimateMinutes": 60,
+    "spentMinutes": 0
   },
   {
     "id": "seed-072",
@@ -717,7 +930,10 @@
     "priority": "Высокий",
     "dueDate": "2026-10-30",
     "completed": false,
-    "createdAt": "2026-10-01T10:12:00.000Z"
+    "createdAt": "2026-10-01T10:12:00.000Z",
+    "projectId": "prj-react",
+    "estimateMinutes": 120,
+    "spentMinutes": 0
   },
   {
     "id": "seed-073",
@@ -727,7 +943,10 @@
     "priority": "Средний",
     "dueDate": "2026-10-31",
     "completed": false,
-    "createdAt": "2026-10-01T10:13:00.000Z"
+    "createdAt": "2026-10-01T10:13:00.000Z",
+    "projectId": "prj-react",
+    "estimateMinutes": 90,
+    "spentMinutes": 25
   },
   {
     "id": "seed-074",
@@ -737,7 +956,10 @@
     "priority": "Низкий",
     "dueDate": "2026-11-01",
     "completed": false,
-    "createdAt": "2026-10-01T10:14:00.000Z"
+    "createdAt": "2026-10-01T10:14:00.000Z",
+    "projectId": "prj-react",
+    "estimateMinutes": 60,
+    "spentMinutes": 0
   },
   {
     "id": "seed-075",
@@ -747,7 +969,10 @@
     "priority": "Высокий",
     "dueDate": "2026-11-02",
     "completed": true,
-    "createdAt": "2026-10-01T10:15:00.000Z"
+    "createdAt": "2026-10-01T10:15:00.000Z",
+    "projectId": "prj-react",
+    "estimateMinutes": 120,
+    "spentMinutes": 135
   },
   {
     "id": "seed-076",
@@ -757,7 +982,10 @@
     "priority": "Средний",
     "dueDate": "2026-11-03",
     "completed": false,
-    "createdAt": "2026-10-01T10:16:00.000Z"
+    "createdAt": "2026-10-01T10:16:00.000Z",
+    "projectId": "prj-react",
+    "estimateMinutes": 90,
+    "spentMinutes": 0
   },
   {
     "id": "seed-077",
@@ -767,7 +995,10 @@
     "priority": "Низкий",
     "dueDate": "2026-11-04",
     "completed": false,
-    "createdAt": "2026-10-01T10:17:00.000Z"
+    "createdAt": "2026-10-01T10:17:00.000Z",
+    "projectId": "prj-react",
+    "estimateMinutes": 60,
+    "spentMinutes": 50
   },
   {
     "id": "seed-078",
@@ -777,7 +1008,10 @@
     "priority": "Высокий",
     "dueDate": "2026-11-05",
     "completed": false,
-    "createdAt": "2026-10-01T10:18:00.000Z"
+    "createdAt": "2026-10-01T10:18:00.000Z",
+    "projectId": "prj-react",
+    "estimateMinutes": 120,
+    "spentMinutes": 0
   },
   {
     "id": "seed-079",
@@ -787,7 +1021,10 @@
     "priority": "Средний",
     "dueDate": "2026-11-06",
     "completed": false,
-    "createdAt": "2026-10-01T10:19:00.000Z"
+    "createdAt": "2026-10-01T10:19:00.000Z",
+    "projectId": "prj-react",
+    "estimateMinutes": 90,
+    "spentMinutes": 0
   },
   {
     "id": "seed-080",
@@ -797,7 +1034,10 @@
     "priority": "Низкий",
     "dueDate": "2026-11-07",
     "completed": true,
-    "createdAt": "2026-10-01T10:20:00.000Z"
+    "createdAt": "2026-10-01T10:20:00.000Z",
+    "projectId": "prj-react",
+    "estimateMinutes": 60,
+    "spentMinutes": 60
   },
   {
     "id": "seed-081",
@@ -807,7 +1047,10 @@
     "priority": "Высокий",
     "dueDate": "2026-11-08",
     "completed": false,
-    "createdAt": "2026-10-01T10:21:00.000Z"
+    "createdAt": "2026-10-01T10:21:00.000Z",
+    "projectId": "prj-site",
+    "estimateMinutes": 120,
+    "spentMinutes": 75
   },
   {
     "id": "seed-082",
@@ -817,7 +1060,10 @@
     "priority": "Средний",
     "dueDate": "2026-11-09",
     "completed": false,
-    "createdAt": "2026-10-01T10:22:00.000Z"
+    "createdAt": "2026-10-01T10:22:00.000Z",
+    "projectId": "prj-site",
+    "estimateMinutes": 90,
+    "spentMinutes": 0
   },
   {
     "id": "seed-083",
@@ -827,7 +1073,10 @@
     "priority": "Низкий",
     "dueDate": "2026-11-10",
     "completed": false,
-    "createdAt": "2026-10-01T10:23:00.000Z"
+    "createdAt": "2026-10-01T10:23:00.000Z",
+    "projectId": "prj-site",
+    "estimateMinutes": 60,
+    "spentMinutes": 0
   },
   {
     "id": "seed-084",
@@ -837,7 +1086,10 @@
     "priority": "Высокий",
     "dueDate": "2026-11-11",
     "completed": false,
-    "createdAt": "2026-10-01T10:24:00.000Z"
+    "createdAt": "2026-10-01T10:24:00.000Z",
+    "projectId": "prj-site",
+    "estimateMinutes": 120,
+    "spentMinutes": 0
   },
   {
     "id": "seed-085",
@@ -847,7 +1099,10 @@
     "priority": "Средний",
     "dueDate": "2026-10-22",
     "completed": true,
-    "createdAt": "2026-10-01T10:25:00.000Z"
+    "createdAt": "2026-10-01T10:25:00.000Z",
+    "projectId": "prj-site",
+    "estimateMinutes": 90,
+    "spentMinutes": 75
   },
   {
     "id": "seed-086",
@@ -857,7 +1112,10 @@
     "priority": "Низкий",
     "dueDate": "2026-10-23",
     "completed": false,
-    "createdAt": "2026-10-01T10:26:00.000Z"
+    "createdAt": "2026-10-01T10:26:00.000Z",
+    "projectId": "prj-site",
+    "estimateMinutes": 60,
+    "spentMinutes": 0
   },
   {
     "id": "seed-087",
@@ -867,7 +1125,10 @@
     "priority": "Высокий",
     "dueDate": "2026-10-24",
     "completed": false,
-    "createdAt": "2026-10-01T10:27:00.000Z"
+    "createdAt": "2026-10-01T10:27:00.000Z",
+    "projectId": "prj-site",
+    "estimateMinutes": 120,
+    "spentMinutes": 0
   },
   {
     "id": "seed-088",
@@ -877,7 +1138,10 @@
     "priority": "Средний",
     "dueDate": "2026-10-25",
     "completed": false,
-    "createdAt": "2026-10-01T10:28:00.000Z"
+    "createdAt": "2026-10-01T10:28:00.000Z",
+    "projectId": "prj-site",
+    "estimateMinutes": 90,
+    "spentMinutes": 0
   },
   {
     "id": "seed-089",
@@ -887,7 +1151,10 @@
     "priority": "Низкий",
     "dueDate": "2026-10-26",
     "completed": false,
-    "createdAt": "2026-10-01T10:29:00.000Z"
+    "createdAt": "2026-10-01T10:29:00.000Z",
+    "projectId": "prj-site",
+    "estimateMinutes": 60,
+    "spentMinutes": 50
   },
   {
     "id": "seed-090",
@@ -897,7 +1164,10 @@
     "priority": "Высокий",
     "dueDate": "2026-10-27",
     "completed": true,
-    "createdAt": "2026-10-01T10:30:00.000Z"
+    "createdAt": "2026-10-01T10:30:00.000Z",
+    "projectId": "prj-site",
+    "estimateMinutes": 120,
+    "spentMinutes": 135
   },
   {
     "id": "seed-091",
@@ -907,7 +1177,10 @@
     "priority": "Средний",
     "dueDate": "2026-10-28",
     "completed": false,
-    "createdAt": "2026-10-01T10:31:00.000Z"
+    "createdAt": "2026-10-01T10:31:00.000Z",
+    "projectId": "prj-site",
+    "estimateMinutes": 90,
+    "spentMinutes": 0
   },
   {
     "id": "seed-092",
@@ -917,7 +1190,10 @@
     "priority": "Низкий",
     "dueDate": "2026-10-29",
     "completed": false,
-    "createdAt": "2026-10-01T10:32:00.000Z"
+    "createdAt": "2026-10-01T10:32:00.000Z",
+    "projectId": "prj-site",
+    "estimateMinutes": 60,
+    "spentMinutes": 0
   },
   {
     "id": "seed-093",
@@ -927,7 +1203,10 @@
     "priority": "Высокий",
     "dueDate": "2026-10-30",
     "completed": false,
-    "createdAt": "2026-10-01T10:33:00.000Z"
+    "createdAt": "2026-10-01T10:33:00.000Z",
+    "projectId": "prj-site",
+    "estimateMinutes": 120,
+    "spentMinutes": 75
   },
   {
     "id": "seed-094",
@@ -937,7 +1216,10 @@
     "priority": "Средний",
     "dueDate": "2026-10-31",
     "completed": false,
-    "createdAt": "2026-10-01T10:34:00.000Z"
+    "createdAt": "2026-10-01T10:34:00.000Z",
+    "projectId": "prj-site",
+    "estimateMinutes": 90,
+    "spentMinutes": 0
   },
   {
     "id": "seed-095",
@@ -947,7 +1229,10 @@
     "priority": "Низкий",
     "dueDate": "2026-11-01",
     "completed": true,
-    "createdAt": "2026-10-01T10:35:00.000Z"
+    "createdAt": "2026-10-01T10:35:00.000Z",
+    "projectId": "prj-site",
+    "estimateMinutes": 60,
+    "spentMinutes": 60
   },
   {
     "id": "seed-096",
@@ -957,7 +1242,10 @@
     "priority": "Высокий",
     "dueDate": "2026-11-02",
     "completed": false,
-    "createdAt": "2026-10-01T10:36:00.000Z"
+    "createdAt": "2026-10-01T10:36:00.000Z",
+    "projectId": "prj-site",
+    "estimateMinutes": 120,
+    "spentMinutes": 0
   },
   {
     "id": "seed-097",
@@ -967,7 +1255,10 @@
     "priority": "Средний",
     "dueDate": "2026-11-03",
     "completed": false,
-    "createdAt": "2026-10-01T10:37:00.000Z"
+    "createdAt": "2026-10-01T10:37:00.000Z",
+    "projectId": "prj-site",
+    "estimateMinutes": 90,
+    "spentMinutes": 25
   },
   {
     "id": "seed-098",
@@ -977,7 +1268,10 @@
     "priority": "Низкий",
     "dueDate": "2026-11-04",
     "completed": false,
-    "createdAt": "2026-10-01T10:38:00.000Z"
+    "createdAt": "2026-10-01T10:38:00.000Z",
+    "projectId": "prj-site",
+    "estimateMinutes": 60,
+    "spentMinutes": 0
   },
   {
     "id": "seed-099",
@@ -987,7 +1281,10 @@
     "priority": "Высокий",
     "dueDate": "2026-11-05",
     "completed": false,
-    "createdAt": "2026-10-01T10:39:00.000Z"
+    "createdAt": "2026-10-01T10:39:00.000Z",
+    "projectId": "prj-site",
+    "estimateMinutes": 120,
+    "spentMinutes": 0
   },
   {
     "id": "seed-100",
@@ -997,6 +1294,9 @@
     "priority": "Средний",
     "dueDate": "2026-11-06",
     "completed": true,
-    "createdAt": "2026-10-01T10:40:00.000Z"
+    "createdAt": "2026-10-01T10:40:00.000Z",
+    "projectId": "prj-site",
+    "estimateMinutes": 90,
+    "spentMinutes": 75
   }
 ]

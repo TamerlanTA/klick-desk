@@ -1,48 +1,41 @@
-import { useSearchParams } from "react-router-dom";
-import { CATEGORIES, SORT_OPTIONS } from "../utils/tasks.js";
+import { useMemo } from "react";
+import {
+  CATEGORIES,
+  DUE_FILTERS,
+  PRIORITIES,
+  SORT_OPTIONS,
+  STATUSES,
+} from "../utils/tasks.js";
+import { useUrlFilters } from "./useUrlFilters.js";
 
-const STATUSES = ["all", "active", "completed"];
-const PAGE_SIZES = [6, 12, 24];
-
-// Фильтры списка живут в URL (?q=&category=&status=&sort=&page=&size=).
-// Хук читает их, подменяет некорректные значения и умеет менять URL.
+// Фильтры списка задач в URL:
+// ?q=&category=&status=&priority=&project=&due=&sort=&size=&page=
 export function useTaskFilters(defaults) {
-  const [searchParams, setSearchParams] = useSearchParams();
-
-  const category = searchParams.get("category");
-  const status = searchParams.get("status");
-  const sort = searchParams.get("sort");
-  const page = Number(searchParams.get("page"));
-  const size = Number(searchParams.get("size"));
-
-  // Значение из URL берём только если оно допустимо, иначе — значение по умолчанию.
-  const filters = {
-    search: searchParams.get("q") ?? "",
-    category: CATEGORIES.includes(category) ? category : "Все",
-    status: STATUSES.includes(status) ? status : "all",
-    sort: SORT_OPTIONS.includes(sort) ? sort : defaults.sort,
-    page: Number.isInteger(page) && page > 0 ? page : 1,
-    pageSize: PAGE_SIZES.includes(size) ? size : defaults.pageSize,
-  };
-
-  // changes — например { category: "Учёба" } или { page: 3 }.
-  function updateFilters(changes) {
-    const next = { ...filters, ...changes };
-    // Любой фильтр, кроме самой страницы, возвращает на первую страницу.
-    if (!("page" in changes)) next.page = 1;
-
-    const params = new URLSearchParams();
-    // Пустые и стандартные значения не пишем, чтобы ссылка была короткой.
-    if (next.search) params.set("q", next.search);
-    if (next.category !== "Все") params.set("category", next.category);
-    if (next.status !== "all") params.set("status", next.status);
-    params.set("sort", next.sort);
-    params.set("size", String(next.pageSize));
-    if (next.page > 1) params.set("page", String(next.page));
-
-    // Ввод в поиске заменяет запись истории, чтобы Back не листал по буквам.
-    setSearchParams(params, { replace: "search" in changes });
-  }
-
-  return { filters, updateFilters };
+  const schema = useMemo(
+    () => ({
+      search: { param: "q", fallback: "" },
+      category: { param: "category", fallback: "Все", allowed: CATEGORIES },
+      status: { param: "status", fallback: "all", allowed: STATUSES },
+      priority: { param: "priority", fallback: "all", allowed: PRIORITIES },
+      // all — все проекты, none — без проекта, иначе ID проекта.
+      projectId: { param: "project", fallback: "all" },
+      due: { param: "due", fallback: "all", allowed: DUE_FILTERS },
+      sort: {
+        param: "sort",
+        fallback: defaults.sort,
+        allowed: SORT_OPTIONS,
+        alwaysWrite: true,
+      },
+      pageSize: {
+        param: "size",
+        fallback: defaults.pageSize,
+        allowed: [6, 12, 24],
+        number: true,
+        alwaysWrite: true,
+      },
+      page: { param: "page", fallback: 1, number: true },
+    }),
+    [defaults.sort, defaults.pageSize],
+  );
+  return useUrlFilters(schema);
 }

@@ -17,6 +17,8 @@ const NotFoundPage = lazy(() => import("./pages/NotFoundPage.jsx"));
 const SignupPage = lazy(() => import("./pages/SignupPage.jsx"));
 const ProfilePage = lazy(() => import("./pages/ProfilePage.jsx"));
 const MoviesPage = lazy(() => import("./pages/MoviesPage.jsx"));
+const ProjectsPage = lazy(() => import("./pages/ProjectsPage.jsx"));
+const ProjectDetailsPage = lazy(() => import("./pages/ProjectDetailsPage.jsx"));
 
 // App отвечает только за карту маршрутов.
 export default function App() {
@@ -29,6 +31,11 @@ export default function App() {
         <Route path="tasks" element={<TasksLayout />}>
           <Route index element={<TasksPage />} />
           <Route path=":id" element={<TaskDetailsPage />} />
+        </Route>
+        {/* Вторая сущность: список с CRUD и динамическая карточка проекта. */}
+        <Route path="projects">
+          <Route index element={<ProjectsPage />} />
+          <Route path=":id" element={<ProjectDetailsPage />} />
         </Route>
         <Route path="dashboard" element={<DashboardPage />} />
         <Route path="movies" element={<MoviesPage />} />

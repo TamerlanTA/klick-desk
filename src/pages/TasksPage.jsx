@@ -5,7 +5,7 @@ import {
   selectTaskList,
   selectTaskRevision,
 } from "../features/tasks/tasksSlice.js";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useLocation, useOutletContext } from "react-router-dom";
 import TaskSummary from "../components/TaskSummary.jsx";
 import TaskFilters from "../components/TaskFilters.jsx";
@@ -17,6 +17,9 @@ import Icon from "../components/Icon.jsx";
 import { readSettings, saveSettings } from "../services/settingsApi.js";
 import { taskService } from "../services/taskService.js";
 import { useTaskFilters } from "../hooks/useTaskFilters.js";
+import { useDebounce } from "../hooks/useDebounce.js";
+import { useProjectOptions } from "../hooks/useProjects.js";
+import { useFavorites } from "../hooks/useFavorites.js";
 
 export default function TasksPage() {
   const dispatch = useDispatch();
@@ -24,18 +27,21 @@ export default function TasksPage() {
   const taskRevision = useSelector(selectTaskRevision);
   const loadState = result.status === "idle" ? "loading" : result.status;
   const error = result.error;
-  const { setSummary } = useOutletContext();
+  const { setSummary, focusTask, setFocusTask } = useOutletContext();
   const location = useLocation();
   // Настройки читаются один раз и служат значениями по умолчанию для URL.
   const [settings] = useState(readSettings);
   const { filters, updateFilters } = useTaskFilters(settings);
-  const { search, category, status, sort, page, pageSize } = filters;
-
-  const [debouncedSearch, setDebouncedSearch] = useState(search);
-  useEffect(() => {
-    const timeout = setTimeout(() => setDebouncedSearch(search), 300);
-    return () => clearTimeout(timeout);
-  }, [search]);
+  const { search, category, status, priority, projectId, due, sort, page, pageSize } =
+    filters;
+  // URL меняется сразу при вводе, запрос к API — после паузы 300 мс.
+  const debouncedSearch = useDebounce(search, 300);
+  const { projects } = useProjectOptions(taskRevision);
+  const projectsById = useMemo(
+    () => new Map(projects.map((project) => [project.id, project])),
+    [projects],
+  );
+  const { isFavorite, toggleFavorite } = useFavorites();
 
   const [formTask, setFormTask] = useState(null);
   const [isFormOpen, setIsFormOpen] = useState(false);
@@ -56,6 +62,9 @@ export default function TasksPage() {
         search: debouncedSearch,
         category,
         status,
+        priority,
+        projectId,
+        due,
         sort,
         page,
         pageSize,
@@ -67,6 +76,9 @@ export default function TasksPage() {
     debouncedSearch,
     category,
     status,
+    priority,
+    projectId,
+    due,
     sort,
     page,
     pageSize,
@@ -90,7 +102,14 @@ export default function TasksPage() {
   }
 
   function resetFilters() {
-    updateFilters({ search: "", category: "Все", status: "all" });
+    updateFilters({
+      search: "",
+      category: "Все",
+      status: "all",
+      priority: "all",
+      projectId: "all",
+      due: "all",
+    });
   }
 
   function openForm(task = null) {
@@ -117,6 +136,9 @@ export default function TasksPage() {
           search: "",
           category: "Все",
           status: "all",
+          priority: "all",
+          projectId: "all",
+          due: "all",
           sort: "newest",
         });
       }
@@ -145,6 +167,23 @@ export default function TasksPage() {
     } finally {
       setBusy(false);
     }
+  }
+
+  async function favorite(task) {
+    setActionError("");
+    try {
+      await toggleFavorite(task);
+      setNotice(
+        isFavorite(task.id) ? "Убрано из избранного." : "Добавлено в избранное.",
+      );
+    } catch (failure) {
+      setActionError(failure.message);
+    }
+  }
+
+  function focus(task) {
+    setFocusTask(task);
+    setNotice(`Фокус на задаче «${task.title}». Запусти таймер справа.`);
   }
 
   function requestDelete(task) {
@@ -230,22 +269,16 @@ export default function TasksPage() {
         <TaskForm
           key={formTask?.id ?? "new"}
           task={formTask}
+          projects={projects}
           onSave={saveTask}
           onClose={() => setIsFormOpen(false)}
         />
       ) : (
         <>
           <TaskFilters
-            search={search}
-            onSearchChange={(value) => changeFilter({ search: value })}
-            category={category}
-            onCategoryChange={(value) => changeFilter({ category: value })}
-            status={status}
-            onStatusChange={(value) => changeFilter({ status: value })}
-            sort={sort}
-            onSortChange={(value) => changeFilter({ sort: value })}
-            pageSize={pageSize}
-            onPageSizeChange={(value) => changeFilter({ pageSize: value })}
+            filters={filters}
+            projects={projects}
+            onChange={changeFilter}
           />
           {loadState === "loading" ? (
             <p className="list-loading" role="status">
@@ -269,6 +302,11 @@ export default function TasksPage() {
                 totalCount={result.summary.total}
                 busy={busy}
                 onToggle={toggleTask}
+                projectsById={projectsById}
+                isFavorite={isFavorite}
+                onFavorite={favorite}
+                focusTaskId={focusTask?.id}
+                onFocus={focus}
                 onEdit={openForm}
                 onDelete={requestDelete}
                 onResetFilters={resetFilters}

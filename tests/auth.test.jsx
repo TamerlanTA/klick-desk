@@ -166,16 +166,16 @@ describe("login and signup forms", () => {
       target: { value: "a@b.kz" },
     });
     fireEvent.change(screen.getByLabelText(/^Пароль/), {
-      target: { value: "secret1" },
+      target: { value: "secret1!" },
     });
     fireEvent.change(screen.getByLabelText("Повтори пароль"), {
-      target: { value: "secret2" },
+      target: { value: "secret2!" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Зарегистрироваться" }));
     expect(screen.getByRole("alert").textContent).toBe("Пароли не совпадают.");
 
     fireEvent.change(screen.getByLabelText("Повтори пароль"), {
-      target: { value: "secret1" },
+      target: { value: "secret1!" },
     });
     fireEvent.click(screen.getByRole("button", { name: "Зарегистрироваться" }));
     expect((await screen.findByRole("alert")).textContent).toBe(
@@ -184,7 +184,7 @@ describe("login and signup forms", () => {
     expect(firebaseAuth.createUserWithEmailAndPassword).toHaveBeenCalledWith(
       { name: "test-auth" },
       "a@b.kz",
-      "secret1",
+      "secret1!",
     );
   });
 

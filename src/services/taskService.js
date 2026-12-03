@@ -12,6 +12,13 @@ export const taskKeys = {
   everything: () => ["tasks", "everything"],
 };
 
+// Задачи входят в статистику проектов: после их изменения сбрасываем и проекты.
+// Ключ записан строкой, чтобы не импортировать projectService (он импортирует нас).
+function invalidateAfterWrite() {
+  invalidateQueries(taskKeys.all);
+  invalidateQueries(["projects"]);
+}
+
 // UI работает с задачами только через этот модуль: чтения кэшируются,
 // изменения идут в API и сбрасывают кэш задач.
 export const taskService = {
@@ -28,17 +35,23 @@ export const taskService = {
   // После любого изменения старые списки, карточки и статистика неверны — удаляем их.
   async create(values) {
     const task = await taskApi.create(values);
-    invalidateQueries(taskKeys.all);
+    invalidateAfterWrite();
     return task;
   },
   async update(id, values) {
     const task = await taskApi.update(id, values);
-    invalidateQueries(taskKeys.all);
+    invalidateAfterWrite();
     return task;
   },
   async remove(id) {
     const result = await taskApi.remove(id);
-    invalidateQueries(taskKeys.all);
+    invalidateAfterWrite();
+    return result;
+  },
+  // Бизнес-операция «фокус-сессия»: время задачи и бюджет проекта меняются вместе.
+  async logTime(id, minutes) {
+    const result = await taskApi.logTime(id, minutes);
+    invalidateAfterWrite();
     return result;
   },
 

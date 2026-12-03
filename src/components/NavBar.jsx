@@ -5,8 +5,8 @@ import { useAuth } from "../auth/AuthContext.jsx";
 const LINKS = [
   { to: "/", label: "Главная", end: true },
   { to: "/tasks", label: "Задачи" },
+  { to: "/projects", label: "Проекты" },
   { to: "/dashboard", label: "Дашборд" },
-  { to: "/movies", label: "Фильмы" },
   { to: "/about", label: "О проекте" },
 ];
 

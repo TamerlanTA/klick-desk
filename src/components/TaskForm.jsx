@@ -7,8 +7,16 @@ import {
 } from "../utils/tasks.js";
 import Icon from "./Icon.jsx";
 
-export default function TaskForm({ task, onSave, onClose }) {
+// Часы из поля формы → целые минуты для API.
+function toMinutes(hours) {
+  const value = Number(String(hours).replace(",", "."));
+  return Number.isFinite(value) ? Math.round(value * 60) : NaN;
+}
+
+export default function TaskForm({ task, projects = [], onSave, onClose }) {
   const [values, setValues] = useState({
+    projectId: task?.projectId ?? "",
+    estimateHours: String((task?.estimateMinutes ?? 60) / 60),
     title: task?.title ?? "",
     category: task?.category ?? CATEGORIES[0],
     priority: task?.priority ?? PRIORITIES[1],
@@ -27,17 +35,22 @@ export default function TaskForm({ task, onSave, onClose }) {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    const nextErrors = validateTask(values);
+    const { estimateHours, ...rest } = values;
+    const payload = {
+      ...rest,
+      title: values.title.trim(),
+      description: values.description.trim(),
+      projectId: values.projectId || null,
+      estimateMinutes: toMinutes(estimateHours),
+    };
+    const nextErrors = validateTask(payload);
+    if (nextErrors.estimateMinutes) nextErrors.estimateHours = nextErrors.estimateMinutes;
     setErrors(nextErrors);
     if (Object.keys(nextErrors).length) return;
     setIsSaving(true);
     setSaveError("");
     try {
-      await onSave({
-        ...values,
-        title: values.title.trim(),
-        description: values.description.trim(),
-      });
+      await onSave(payload);
     } catch (failure) {
       setSaveError(failure.message);
       setIsSaving(false);
@@ -134,6 +147,50 @@ export default function TaskForm({ task, onSave, onClose }) {
               {errors.priority && (
                 <p className="field-error" role="alert">
                   {errors.priority}
+                </p>
+              )}
+            </div>
+          </div>
+          <div className="form-columns">
+            <div>
+              <label htmlFor="task-project">Проект</label>
+              <select
+                id="task-project"
+                name="projectId"
+                value={values.projectId}
+                onChange={changeField}
+              >
+                <option value="">Без проекта</option>
+                {projects.map((project) => (
+                  <option
+                    key={project.id}
+                    value={project.id}
+                    disabled={project.status === "done" && project.id !== task?.projectId}
+                  >
+                    {project.name}
+                    {project.status === "done" ? " (завершён)" : ""}
+                  </option>
+                ))}
+              </select>
+            </div>
+            <div>
+              <label htmlFor="task-estimate">Оценка, часов</label>
+              <input
+                id="task-estimate"
+                name="estimateHours"
+                type="number"
+                inputMode="decimal"
+                min="0.25"
+                max="100"
+                step="0.25"
+                value={values.estimateHours}
+                onChange={changeField}
+                aria-invalid={Boolean(errors.estimateHours)}
+                aria-describedby={errors.estimateHours ? "estimate-error" : undefined}
+              />
+              {errors.estimateHours && (
+                <p className="field-error" id="estimate-error" role="alert">
+                  {errors.estimateHours}
                 </p>
               )}
             </div>

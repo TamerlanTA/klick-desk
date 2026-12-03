@@ -147,7 +147,7 @@ describe("filters in the URL", () => {
     const expected = initialTasks.filter(
       (task) => task.category === "Учёба" && task.completed,
     );
-    expect(within(list).getAllByRole("link")).toHaveLength(
+    expect(within(list).getAllByRole("heading", { level: 3 })).toHaveLength(
       Math.min(12, expected.length),
     );
   });

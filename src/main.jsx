@@ -8,6 +8,7 @@ import App from "./App.jsx";
 import { AuthProvider } from "./auth/AuthContext.jsx";
 import "./styles/styles.css";
 import "./styles/pages.css";
+import "./styles/features.css";
 
 initializePwa(store);
 

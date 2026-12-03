@@ -119,7 +119,7 @@ self.addEventListener("fetch", (event) => {
         const cache = await caches.open(SHELL);
         const relative = url.pathname.slice(BASE.length);
         const appRoute =
-          /^(|about\/?|dashboard\/?|movies\/?|login\/?|signup\/?|profile\/?|tasks(?:\/[^/]+)?\/?|offline\/?)$/.test(
+          /^(|about\/?|dashboard\/?|movies\/?|login\/?|signup\/?|profile\/?|tasks(?:\/[^/]+)?\/?|projects(?:\/[^/]+)?\/?|offline\/?)$/.test(
             relative,
           );
         return (

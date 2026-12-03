@@ -5,6 +5,7 @@ import {
 } from "@reduxjs/toolkit";
 import { taskService } from "../../services/taskService.js";
 import { getDashboardStats } from "../../utils/stats.js";
+import { logFocusSession } from "../personal/personalSlice.js";
 
 const emptyRequest = () => ({ status: "idle", error: "", requestId: null });
 const emptyList = () => ({
@@ -106,6 +107,15 @@ const tasksSlice = createSlice({
       for (const key of ["list", "details", "all"]) state[key].requestId = null;
       state.revision += 1;
     });
+    // Фокус-сессия изменила время задачи: обновляем запись и перечитываем открытые экраны.
+    builder.addCase(logFocusSession.fulfilled, (state, { payload }) => {
+      state.entities[payload.task.id] = {
+        ...state.entities[payload.task.id],
+        ...payload.task,
+      };
+      for (const key of ["list", "details", "all"]) state[key].requestId = null;
+      state.revision += 1;
+    });
     builder.addCase(mutateTask.rejected, (state, action) => {
       state.mutation.status = "error";
       state.mutation.error = action.error.message;
@@ -127,7 +137,7 @@ export const selectAllTasks = createSelector(
   (entities, ids) => ids.map((id) => entities[id]).filter(Boolean),
 );
 export const selectDashboardStats = createSelector(
-  [selectAllTasks, (_, category) => category],
+  [selectAllTasks, (_, category) => category, (_, __, projects) => projects],
   getDashboardStats,
 );
 export const selectCurrentTask = (state) =>

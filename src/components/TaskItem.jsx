@@ -3,6 +3,7 @@ import {
   CATEGORIES,
   PRIORITIES,
   formatDueDate,
+  formatMinutes,
   getAlmatyDate,
 } from "../utils/tasks.js";
 import Icon from "./Icon.jsx";
@@ -13,9 +14,17 @@ export default function TaskItem({
   onEdit,
   onDelete,
   busy,
+  projectsById,
+  isFavorite,
+  onFavorite,
+  focusTaskId,
+  onFocus,
 }) {
   const location = useLocation();
   const overdue = !task.completed && task.dueDate < getAlmatyDate();
+  const project = task.projectId ? projectsById?.get(task.projectId) : null;
+  const favorite = isFavorite?.(task.id) ?? false;
+  const overEstimate = task.spentMinutes > task.estimateMinutes;
 
   return (
     <li className={`task-item${task.completed ? " is-completed" : ""}`}>
@@ -48,6 +57,14 @@ export default function TaskItem({
           >
             {task.category}
           </span>
+          {project && (
+            <Link
+              className={`project-chip color-${project.color}`}
+              to={`/projects/${project.id}`}
+            >
+              {project.name}
+            </Link>
+          )}
           <span className="priority">
             <span
               className={`priority-dot priority-${PRIORITIES.indexOf(task.priority)}`}
@@ -59,9 +76,37 @@ export default function TaskItem({
             <time dateTime={task.dueDate}>{formatDueDate(task.dueDate)}</time>
             {overdue && " · Просрочено"}
           </span>
+          {task.estimateMinutes !== undefined && (
+            <span className={overEstimate ? "time-spent overdue" : "time-spent"}>
+              {formatMinutes(task.spentMinutes)} / {formatMinutes(task.estimateMinutes)}
+            </span>
+          )}
         </div>
       </div>
       <div className="task-actions">
+        {onFavorite && (
+          <button
+            type="button"
+            className={`icon-button${favorite ? " is-favorite" : ""}`}
+            onClick={() => onFavorite(task)}
+            aria-pressed={favorite}
+            aria-label={`${favorite ? "Убрать из избранного" : "В избранное"}: ${task.title}`}
+            title={favorite ? "Убрать из избранного" : "В избранное"}
+          >
+            <Icon name="star" />
+          </button>
+        )}
+        {onFocus && !task.completed && (
+          <button
+            type="button"
+            className={`icon-button${focusTaskId === task.id ? " is-active" : ""}`}
+            onClick={() => onFocus(task)}
+            aria-label={`Фокус: ${task.title}`}
+            title="Фокус на этой задаче"
+          >
+            <Icon name="focus" />
+          </button>
+        )}
         <button
           type="button"
           className="icon-button"

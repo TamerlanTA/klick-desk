@@ -1,5 +1,8 @@
+// Переиспользуемое подтверждение удаления: задачи и проекты.
 export default function DeleteDialog({
   task,
+  title = "Удалить задачу?",
+  message,
   onConfirm,
   onClose,
   busy,
@@ -11,8 +14,10 @@ export default function DeleteDialog({
       aria-labelledby="delete-heading"
       aria-describedby="delete-description"
     >
-      <h2 id="delete-heading">Удалить задачу?</h2>
-      <p id="delete-description">«{task.title}» будет удалена из списка.</p>
+      <h2 id="delete-heading">{title}</h2>
+      <p id="delete-description">
+        {message ?? `«${task.title}» будет удалена из списка.`}
+      </p>
       <div className="dialog-actions">
         <button
           type="button"

@@ -1,24 +1,87 @@
-# Klick Desk — Redux Toolkit и PWA
+# Klick Desk — итоговый проект по React
 
-Менеджер задач на React + Vite с установкой на устройство и работой без сети.
+Рабочее место небольшого агентства. **Задачи** привязаны к **проектам** клиентов, а
+**фокус-сессии** записывают реальное время работы: в задачу, в бюджет проекта и в
+личную историю пользователя. Избранные задачи с заметками и история сессий
+хранятся в аккаунте Firebase (Firestore), у гостя — в браузере.
 
 - Приложение: https://tamerlanta.github.io/klick-desk/
 - Репозиторий: https://github.com/TamerlanTA/klick-desk
+- API и модели данных: [docs/API.md](docs/API.md)
+- План защиты: [docs/DEFENSE.md](docs/DEFENSE.md)
 
-## Запуск и проверка
+## Запуск
 
 ```sh
 npm ci
-npm run dev
+cp .env.example .env.local   # заполнить ключи Firebase
+npm run dev                  # http://localhost:5173/klick-desk/
+npm test                     # Vitest
 npm run lint
-npm test
-npm run build
-npm run preview
+npm run build && npm run preview   # PWA проверяется только в production-сборке
+npm run deploy               # сборка и публикация на GitHub Pages
 ```
 
-Service Worker включён только в production-сборке: для проверки PWA открыть `http://localhost:4173/klick-desk/` после `npm run build` и `npm run preview`. Публикация: `npm run deploy` (сборка и GitHub Pages).
+### Переменные окружения
 
-## Redux Toolkit — задание 8
+| Переменная | Обязательна | Назначение |
+| --- | --- | --- |
+| `VITE_FIREBASE_API_KEY` | да | Firebase web-конфиг |
+| `VITE_FIREBASE_AUTH_DOMAIN` | да | |
+| `VITE_FIREBASE_PROJECT_ID` | да | также проект Firestore |
+| `VITE_FIREBASE_STORAGE_BUCKET` | да | |
+| `VITE_FIREBASE_MESSAGING_SENDER_ID` | да | |
+| `VITE_FIREBASE_APP_ID` | да | |
+| `VITE_TMDB_API_KEY` | нет | только для дополнительного раздела «Фильмы» |
+
+### Настройка Firebase
+
+1. Authentication → Sign-in method: включить Email/Password (и Google).
+   Authorized domains: `tamerlanta.github.io`.
+2. Firestore Database → создать базу (production mode).
+3. Firestore → Rules: вставить содержимое [`firestore.rules`](firestore.rules) и
+   опубликовать. Правила пускают к `users/{uid}/…` только владельца.
+
+## Реализованные функции
+
+| Требование | Где в коде |
+| --- | --- |
+| Публичный деплой по HTTPS | GitHub Pages, `npm run deploy`; SPA-fallback `public/404.html` |
+| Вложенные маршруты, общие layout'ы, динамические маршруты, 404 | `src/App.jsx`: `RootLayout` → `tasks` (`TasksLayout`, `:id`), `projects` (`:id`), `*` → `NotFoundPage` |
+| Ленивая загрузка ≥ 3 страниц | 10 страниц через `React.lazy` + `Suspense` в `RootLayout` |
+| Страницы | Home, About, Login, Signup, Tasks, Task Details, Dashboard, Projects (вторая сущность), Project Details, Profile, Offline, 404 |
+| Защищённый маршрут | `ProtectedRoute` → `/profile`; гость уходит на `/login` |
+| Разделение слоёв | `pages/` · `components/` · `hooks/` · `services/` · `features/` (Redux) · `utils/` · `styles/`; localStorage только в `services/` |
+| 3 связанных ресурса | задачи, проекты, фокус-сессии/личные данные — см. [docs/API.md](docs/API.md) |
+| 100+ задач, список и карточка отдельно | `src/data/tasks.json` (100), `taskApi.list` и `taskApi.get`; карточка — 11 полей |
+| Поиск на стороне API, 5 фильтров, сортировка, пагинация | направление, статус, приоритет, проект, срок; 5 сортировок; 6/12/24 на странице |
+| Debounce, URL, Back/Forward, нет лишних запросов | `useDebounce` (300 мс), `useUrlFilters`/`useTaskFilters` (`useSearchParams`), кэш запросов `queryCache.js` |
+| Гонки запросов | `requestId` в Redux-слайсах, `useFetch` применяет только последний ответ, `AbortController` отменяет старые |
+| CRUD второй сущности | `/projects`: создание, просмотр, изменение, удаление с подтверждением; валидация, загрузка, ошибки, сообщения |
+| Бизнес-операция | фокус-сессия: `logFocusSession` → `taskApi.logTime` (правила на стороне API) → история владельца |
+| Firebase Auth | регистрация (email, подтверждение, ≥ 8 символов, цифра, спецсимвол), вход, выход, Google, сессия после F5 — `src/auth/` |
+| Личные данные | избранное с заметками (добавить, изменить, удалить) и история сессий; гость → localStorage, аккаунт → Firestore; перенос после входа |
+| Профиль | email, UID, способ входа, дата создания, 4 показателя активности, избранное, история |
+| Глобальное состояние | Redux Toolkit: `tasks`, `personal`, `movies`, `pwa`; авторизация — `AuthContext` |
+| Свои хуки | `useDebounce`, `useFetch`, `useUrlFilters`, `useTaskFilters`, `useProjectOptions`, `useFavorites`, `useFocusSessions`, `usePersonalSync`, `useMovies` |
+| PWA | manifest, Service Worker, precache оболочки, cache-first / network-first, `/offline`, индикатор сети, баннер обновления |
+| Дашборд | 5 показателей, 3 разбивки (проекты, направления, приоритеты), фильтр по направлению, ссылки на отфильтрованные списки |
+| UI | адаптивная вёрстка от 320 px, переиспользуемые `FormField`, `ProjectCard`, `StatusMessages`, `DeleteDialog`, `Pagination` |
+
+## Архитектура данных
+
+```
+Компонент → хук (useFetch / useFavorites / Redux-thunk) → сервис с кэшем → API
+                                                        ↘ personalService → Firestore | localStorage
+```
+
+- `src/services/fakeServer.js` — задержка, отмена, ошибки, «таблицы» в localStorage.
+- `src/services/db.js` — таблицы задач и проектов, миграция старых записей.
+- `src/services/taskApi.js`, `projectApi.js` — ресурсы; `taskService.js`, `projectService.js` — кэш (TTL 60 с) и сброс после изменений.
+- `src/services/personalService.js` — избранное и сессии: Firestore для аккаунта, localStorage для гостя.
+- `src/features/personal/personalSlice.js` — личные данные и бизнес-операция `logFocusSession`.
+
+### Redux Toolkit (подробно)
 
 `src/store/store.js` создаёт `configureStore`; `Provider` находится в `src/main.jsx`. Данные выбираются через `useSelector`, операции запускаются через `useDispatch`. Другие библиотеки управления состоянием не используются.
 
@@ -41,7 +104,7 @@ Service Worker включён только в production-сборке: для п
 
 В URL остаются `q`, `category`, `status`, `sort`, `size`, `page`; Back/Forward и прямые ссылки сохранены. Поиск изменяет URL сразу, запрос выполняется после паузы 300 мс. Формы, подтверждение удаления и локальные переключатели остаются в `useState`. Авторизация остаётся в AuthContext; пароли и токены в Redux не попадают.
 
-## PWA — задание 7
+### PWA и офлайн
 
 | Требование | Реализация |
 | --- | --- |
@@ -51,13 +114,13 @@ Service Worker включён только в production-сборке: для п
 | Обновления | Новая версия ожидает. Баннер «Обновить приложение» отправляет SKIP_WAITING, controllerchange перезагружает вкладку; есть напоминание сохранить открытую форму |
 | Cache-first | Статика и публичные постеры: максимум 60 runtime-записей, TTL 30 дней. Оболочка фиксирована списком сборки |
 | Network-first | Только публичный Open-Meteo `/v1/forecast` и TMDB `/3/movie/popular` / `/3/movie/:id`, таймаут 6 секунд; максимум 40 записей, TTL 7 дней |
-| Кэшированные данные | Погода показывает «Погода из кэша» по заголовку X-Klick-Cache; фильмы также отмечают источник. Задачи работают через локальный асинхронный API и сохраняются в localStorage |
+| Кэшированные данные | Погода показывает «Погода из кэша» по заголовку X-Klick-Cache; фильмы также отмечают источник. Задачи и проекты работают через демо-API в браузере (localStorage); личные данные — из офлайн-кэша Firestore (IndexedDB) |
 | Приватность | POST, Authorization, Firebase, ответы входа, токены и приватные API не перехватываются и не сохраняются в runtime Cache Storage |
 | Офлайн-страница | Маршрут `/offline` и независимый `public/offline.html`, оба доступны без сети. Неизвестная недоступная навигация получает offline.html. Известные маршруты открывают оболочку |
 | Связь | Индикатор во всём приложении, online/offline events, кнопка повторного подключения, возврат к задачам |
 | Мобильная версия | Меню с aria-expanded, адаптивные карточки/формы/дашборд/детали, управление касанием, ширина от 320 px |
 
-### Как проверить PWA вручную
+#### Как проверить PWA вручную
 
 1. Открыть опубликованное приложение в Chrome или Edge, дождаться загрузки, установить через адресную строку или кнопку «Установить приложение» (когда браузер её предлагает). На iOS: Поделиться → На экран «Домой».
 2. Открыть задачи и погоду. В DevTools → Application проверить manifest, Service Worker и Cache Storage.
@@ -65,13 +128,10 @@ Service Worker включён только в production-сборке: для п
 4. Открыть `/offline`, затем неизвестный адрес без сети: появится самостоятельная офлайн-страница. Вернуть сеть и нажать «Повторить подключение».
 5. При следующей публикации вернуться во вкладку: появится баннер новой версии. Нажать «Обновить приложение», проверить новые файлы и удаление прежних кэшей.
 
-### Подключённые сервисы
+### Ограничения
 
-Firebase подключён через локальный `.env.local`, исключённый из Git. Email/password, сессия, logout и защищённый профиль проверяются на настоящем Firebase; Google требует интерактивного входа пользователя. Firebase web-конфиг публичен и встраивается Vite в клиентскую сборку; приватные Service Account ключи не используются.
-
-TMDB не настроен: раздел фильмов сохранён от предыдущей домашки и честно показывает отсутствие ключа. Для двух текущих заданий TMDB не обязателен: настоящий публичный API без ключа — Open-Meteo; основной асинхронный API — задачи с list/get/CRUD. Код фильмов и кэша остаётся работоспособным при добавлении `VITE_TMDB_API_KEY`.
-
-Задачи сохраняются в данном браузере; синхронизация задач между устройствами не реализована. Для входа в аккаунт требуется сеть. Сдача в учебной системе и кнопка Turn in выполняются владельцем.
+- Задачи и проекты — демо-API в браузере: у каждого посетителя своя копия, между устройствами они не синхронизируются. Личные данные (избранное, история) синхронизируются через Firestore.
+- Firebase web-конфиг публичен по своей природе; данные защищают правила Firestore, а не скрытие ключей.
 
 ---
 

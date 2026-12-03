@@ -5,6 +5,7 @@ export default function Pagination({
   pageSize,
   onPageChange,
   disabled,
+  label = "Страницы задач",
 }) {
   if (total === 0) return null;
   const start = Math.max(1, Math.min(page - 2, totalPages - 4));
@@ -13,7 +14,7 @@ export default function Pagination({
     (_, index) => start + index,
   );
   return (
-    <nav className="pagination" aria-label="Страницы задач">
+    <nav className="pagination" aria-label={label}>
       <p>
         Показано {(page - 1) * pageSize + 1}–{Math.min(page * pageSize, total)}{" "}
         из {total}

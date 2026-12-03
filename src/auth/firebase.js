@@ -20,3 +20,27 @@ const app = isFirebaseConfigured ? initializeApp(firebaseConfig) : null;
 
 export const auth = app ? getAuth(app) : null;
 export const googleProvider = new GoogleAuthProvider();
+
+// Firestore (личные данные: избранное и история фокус-сессий) подключается лениво:
+// модуль SDK скачивается отдельным файлом при первом обращении, а не в основной сборке.
+// persistentLocalCache хранит копию документов в IndexedDB: профиль открывается офлайн,
+// а изменения без сети ставятся в очередь и уходят при подключении.
+let dbPromise = null;
+export function getDb() {
+  if (!app) return Promise.resolve(null);
+  dbPromise ??= import("firebase/firestore").then((firestore) => {
+    let db;
+    try {
+      db = firestore.initializeFirestore(app, {
+        localCache: firestore.persistentLocalCache({
+          tabManager: firestore.persistentMultipleTabManager(),
+        }),
+      });
+    } catch {
+      // Например, IndexedDB недоступна (приватный режим): работаем без офлайн-кэша.
+      db = firestore.getFirestore(app);
+    }
+    return { db, firestore };
+  });
+  return dbPromise;
+}

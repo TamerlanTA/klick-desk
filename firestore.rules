@@ -1,0 +1,39 @@
+rules_version = '2';
+
+// Личные данные Klick Desk: users/{uid}/favorites/{taskId} и users/{uid}/sessions/{id}.
+// Читать и писать может только сам владелец (request.auth.uid == uid).
+// Защита на стороне сервера: ProtectedRoute в React не защищает данные сам по себе.
+service cloud.firestore {
+  match /databases/{database}/documents {
+    function isOwner(uid) {
+      return request.auth != null && request.auth.uid == uid;
+    }
+
+    match /users/{uid}/favorites/{taskId} {
+      allow read, delete: if isOwner(uid);
+      allow create, update: if isOwner(uid)
+        && request.resource.data.keys().hasOnly(['taskId', 'title', 'note', 'addedAt'])
+        && request.resource.data.taskId == taskId
+        && request.resource.data.title is string
+        && request.resource.data.title.size() <= 200
+        && request.resource.data.note is string
+        && request.resource.data.note.size() <= 200;
+    }
+
+    match /users/{uid}/sessions/{sessionId} {
+      allow read: if isOwner(uid);
+      // История только дополняется: менять или удалять прошлые сессии нельзя.
+      allow create: if isOwner(uid)
+        && request.resource.data.id == sessionId
+        && request.resource.data.minutes is int
+        && request.resource.data.minutes >= 1
+        && request.resource.data.minutes <= 240
+        && request.resource.data.taskId is string;
+    }
+
+    // Всё остальное закрыто.
+    match /{document=**} {
+      allow read, write: if false;
+    }
+  }
+}

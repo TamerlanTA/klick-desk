@@ -8,6 +8,7 @@ export default function TaskList({
   onDelete,
   onResetFilters,
   busy,
+  ...rowProps
 }) {
   if (tasks.length === 0) {
     return (
@@ -41,6 +42,7 @@ export default function TaskList({
           onEdit={onEdit}
           onDelete={onDelete}
           busy={busy}
+          {...rowProps}
         />
       ))}
     </ul>

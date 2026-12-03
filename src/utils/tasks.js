@@ -1,6 +1,15 @@
 export const CATEGORIES = ["Агентство", "Контент", "Учёба"];
 export const PRIORITIES = ["Высокий", "Средний", "Низкий"];
-export const SORT_OPTIONS = ["newest", "dueDate", "priority", "title"];
+export const SORT_OPTIONS = ["newest", "dueDate", "priority", "title", "spent"];
+export const STATUSES = ["all", "active", "completed"];
+export const DUE_FILTERS = ["all", "overdue", "today", "week", "later"];
+export const DUE_LABELS = {
+  all: "Любой срок",
+  overdue: "Просрочено",
+  today: "Сегодня",
+  week: "Ближайшие 7 дней",
+  later: "Позже",
+};
 
 export function getAlmatyDate() {
   return new Intl.DateTimeFormat("en-CA", {
@@ -9,6 +18,22 @@ export function getAlmatyDate() {
     month: "2-digit",
     day: "2-digit",
   }).format(new Date());
+}
+
+// Дата YYYY-MM-DD плюс days дней (без часовых поясов).
+export function addDays(value, days) {
+  const date = new Date(`${value}T12:00:00Z`);
+  date.setUTCDate(date.getUTCDate() + days);
+  return date.toISOString().slice(0, 10);
+}
+
+// Минуты → «1 ч 30 мин». Используется в задачах, проектах и профиле.
+export function formatMinutes(total) {
+  const minutes = Math.max(0, Math.round(total || 0));
+  const hours = Math.floor(minutes / 60);
+  const rest = minutes % 60;
+  if (!hours) return `${rest} мин`;
+  return rest ? `${hours} ч ${rest} мин` : `${hours} ч`;
 }
 
 export function isValidDate(value) {
@@ -43,6 +68,21 @@ export function validateTask(values) {
   ) {
     errors.description = "Описание должно содержать не более 1000 символов.";
   }
+  if (
+    values.estimateMinutes !== undefined &&
+    (!Number.isInteger(values.estimateMinutes) ||
+      values.estimateMinutes < 15 ||
+      values.estimateMinutes > 6000)
+  ) {
+    errors.estimateMinutes = "Оценка — от 15 минут до 100 часов.";
+  }
+  if (
+    values.projectId !== undefined &&
+    values.projectId !== null &&
+    (typeof values.projectId !== "string" || !values.projectId)
+  ) {
+    errors.projectId = "Выбери проект или «Без проекта».";
+  }
   return errors;
 }
 
@@ -58,6 +98,20 @@ export function isValidTask(task) {
     typeof task.dueDate === "string" &&
     isValidDate(task.dueDate) &&
     typeof task.completed === "boolean" &&
+    Number.isInteger(task.spentMinutes) &&
+    task.spentMinutes >= 0 &&
     Object.keys(validateTask(task)).length === 0
   );
+}
+
+// Недостающие у старых записей поля получают значения по умолчанию.
+export function normalizeTask(task) {
+  if (task === null || typeof task !== "object") return task;
+  return {
+    ...task,
+    description: task.description ?? "",
+    projectId: task.projectId ?? null,
+    estimateMinutes: task.estimateMinutes ?? 60,
+    spentMinutes: task.spentMinutes ?? 0,
+  };
 }

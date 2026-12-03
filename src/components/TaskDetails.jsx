@@ -5,9 +5,20 @@ import {
   selectCurrentTask,
   selectTaskRevision,
 } from "../features/tasks/tasksSlice.js";
-import { formatDueDate } from "../utils/tasks.js";
+import { Link } from "react-router-dom";
+import { formatDueDate, formatMinutes } from "../utils/tasks.js";
+import { useProjectOptions } from "../hooks/useProjects.js";
 
-export default function TaskDetails({ id, onEdit, onDelete, onToggle, busy }) {
+export default function TaskDetails({
+  id,
+  onEdit,
+  onDelete,
+  onToggle,
+  onFocus,
+  onFavorite,
+  isFavorite,
+  busy,
+}) {
   const dispatch = useDispatch();
   const current = useSelector(selectCurrentTask);
   const details = useSelector((state) => state.tasks.details);
@@ -16,6 +27,10 @@ export default function TaskDetails({ id, onEdit, onDelete, onToggle, busy }) {
   const error = details.id === id ? details.error : "";
   const notFound = details.id === id && details.notFound;
   const [revision, setRevision] = useState(0);
+  const { projects } = useProjectOptions(taskRevision);
+  const project = task?.projectId
+    ? projects.find((item) => item.id === task.projectId)
+    : null;
   useEffect(() => {
     const request = dispatch(fetchTaskDetails(id));
     return () => request.abort();
@@ -67,6 +82,29 @@ export default function TaskDetails({ id, onEdit, onDelete, onToggle, busy }) {
               </dd>
             </div>
             <div>
+              <dt>Проект</dt>
+              <dd>
+                {project ? (
+                  <Link to={`/projects/${project.id}`}>{project.name}</Link>
+                ) : task.projectId ? (
+                  "Загружаем…"
+                ) : (
+                  "Без проекта"
+                )}
+              </dd>
+            </div>
+            <div>
+              <dt>Оценка</dt>
+              <dd>{formatMinutes(task.estimateMinutes)}</dd>
+            </div>
+            <div>
+              <dt>Затрачено</dt>
+              <dd className={task.spentMinutes > task.estimateMinutes ? "overdue" : ""}>
+                {formatMinutes(task.spentMinutes)}
+                {task.spentMinutes > task.estimateMinutes && " · оценка превышена"}
+              </dd>
+            </div>
+            <div>
               <dt>Статус</dt>
               <dd>{task.completed ? "Готово" : "В работе"}</dd>
             </div>
@@ -86,7 +124,33 @@ export default function TaskDetails({ id, onEdit, onDelete, onToggle, busy }) {
               <dd>{task.id}</dd>
             </div>
           </dl>
+          <progress
+            className="time-progress"
+            max={task.estimateMinutes}
+            value={Math.min(task.spentMinutes, task.estimateMinutes)}
+            aria-label="Затрачено от оценки"
+          />
           <div className="detail-actions">
+            {onFocus && !task.completed && (
+              <button
+                type="button"
+                className="primary-button"
+                disabled={busy}
+                onClick={() => onFocus(task)}
+              >
+                Фокус на задаче
+              </button>
+            )}
+            {onFavorite && (
+              <button
+                type="button"
+                className="secondary-button"
+                aria-pressed={isFavorite}
+                onClick={() => onFavorite(task)}
+              >
+                {isFavorite ? "★ В избранном" : "☆ В избранное"}
+              </button>
+            )}
             <button
               type="button"
               className="primary-button"

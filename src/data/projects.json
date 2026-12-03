@@ -1,0 +1,57 @@
+[
+  {
+    "id": "prj-portal",
+    "name": "Клиентский портал",
+    "client": "Студия «Север»",
+    "description": "Личный кабинет клиентов агентства: заявки, документы и статусы работ.",
+    "status": "active",
+    "color": "blue",
+    "budgetMinutes": 2400,
+    "deadline": "2026-12-20",
+    "createdAt": "2026-10-01T09:00:00.000Z"
+  },
+  {
+    "id": "prj-crm",
+    "name": "CRM команды",
+    "client": "Klick",
+    "description": "Внутренняя CRM: воронка сделок, карточки клиентов и напоминания.",
+    "status": "active",
+    "color": "green",
+    "budgetMinutes": 1800,
+    "deadline": "2026-12-15",
+    "createdAt": "2026-10-01T09:05:00.000Z"
+  },
+  {
+    "id": "prj-content",
+    "name": "Контент-план",
+    "client": "Klick",
+    "description": "Публикации на месяц: сценарии, съёмки, монтаж и аналитика охватов.",
+    "status": "active",
+    "color": "orange",
+    "budgetMinutes": 1500,
+    "deadline": "2026-12-31",
+    "createdAt": "2026-10-01T09:10:00.000Z"
+  },
+  {
+    "id": "prj-react",
+    "name": "Курс React",
+    "client": "Университет",
+    "description": "Домашние задания, мидтерм и итоговый проект по React.",
+    "status": "active",
+    "color": "purple",
+    "budgetMinutes": 3000,
+    "deadline": "2026-12-25",
+    "createdAt": "2026-10-01T09:15:00.000Z"
+  },
+  {
+    "id": "prj-site",
+    "name": "Личный сайт",
+    "client": "Личное",
+    "description": "Портфолио: кейсы, блог и форма связи.",
+    "status": "paused",
+    "color": "gray",
+    "budgetMinutes": 1200,
+    "deadline": "2027-01-31",
+    "createdAt": "2026-10-01T09:20:00.000Z"
+  }
+]
